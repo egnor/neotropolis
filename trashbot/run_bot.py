@@ -79,7 +79,7 @@ async def main(debug):
         if mtime >= print_mtime:
             print_mtime += 1.0
             logging.info("\nTRASHBOT: command %s", command_status)
-            logging.info("🕹️ %s", channel_debug(rdriver))
+            logging.info("🕹️ %s", channel_debug(rdriver=rdriver))
             for mo in mdriver.motors:
                 logging.info(f"⚙️ {mo.debug_str()}")
             logging.info("📻 %s", rdriver.debug_str())
@@ -104,7 +104,7 @@ def channel_debug(*, rdriver: trashbot.radio_driver.RadioDriver):
     if rc := rdriver.recent.get("RCChannelsPacked"):
         get_frac = trashbot.crsf_protocol.signed_fraction_from_channel
         vals = [get_frac(c) for c in rc.channels[:6]]
-        return " ".join(f"{v:.1f}" for v in vals)
+        return " ".join(f"{v:+.1f}" for v in vals)
     else:
         return "N/A"
 
