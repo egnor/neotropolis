@@ -126,12 +126,12 @@ def transmit_command(
         command_status = "OK"
         left_y = gamepad.recent.get("LY", 0)
         right_x = gamepad.recent.get("RX", 0)
-        boost = sum(gamepad.recent.get(b) for b in ("LB", "LT", "RB", "RT"))
+        boost = all(gamepad.recent.get(b) for b in ("LB", "LT", "RB", "RT"))
         throttle = -left_y if abs(left_y) > 0.05 else 0
         rotate = right_x if abs(right_x) > 0.05 else 0
         channels[0] = from_frac(rotate)
         channels[2] = from_frac(throttle)
-        channels[5] = from_frac(boost / 4.0)
+        channels[5] = from_frac(1.0 if boost else 0.0)
 
     assert len(emoji_inputs) == 2
     for input, ch in zip(emoji_inputs, (1, 3)):
