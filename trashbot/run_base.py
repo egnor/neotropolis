@@ -125,7 +125,7 @@ def transmit_command(
     else:
         command_status = "OK"
         left_y = gamepad.recent.get("LY", 0)
-        right_x = gamepad.recent.get("RY", 0)
+        right_x = gamepad.recent.get("RX", 0)
         throttle = -left_y if abs(left_y) > 0.05 else 0
         rotate = right_x if abs(right_x) > 0.05 else 0
         channels[0] = from_frac(rotate)
