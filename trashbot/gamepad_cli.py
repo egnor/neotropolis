@@ -21,9 +21,13 @@ def main(debug, device):
     else:
         gamepad = trashbot.gamepad_driver.connect()
 
+    print_mtime = time.monotonic()
     while True:
         while event := gamepad.poll_event():
             print(event)
+        if time.monotonic() > print_mtime:
+            print_mtime += 0.5
+            print(">>", gamepad.debug_str())
         time.sleep(0.01)
 
 

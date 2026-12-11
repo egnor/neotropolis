@@ -74,6 +74,7 @@ async def main(debug):
             rx_mode = radio.recent.get("FlightMode")
             rx_text = "RX " + (rx_mode.flight_mode if rx_mode else "N/A")
             logging.info("\nTRASHBASE: command %s; %s", command_status, rx_text)
+            logging.info("🎮 %s", gamepad.debug_str())
             logging.info("📻 %s", radio.debug_str())
             radio.counts.clear()
 

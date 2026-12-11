@@ -69,6 +69,12 @@ class GamepadDriver:
                 self.recent[out_type] = out_value
                 return (out_type, out_value)
 
+    def debug_str(self) -> str:
+        return " ".join(
+            f"{k}:{v}" if v in (0, 1) else f"{k}:{v:+.2f}"
+            for k, v in sorted(self.recent.items())
+        )
+
 
 def connect() -> GamepadDriver:
     _log.info("🔎 Scanning for gamepad...")
