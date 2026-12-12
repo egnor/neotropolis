@@ -1,2 +1,3 @@
-# neotropolis
-egnor's Neotropolis-related things
+# neo-trashbot
+
+Trashbot project for Neotropolis

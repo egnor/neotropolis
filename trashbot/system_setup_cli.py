@@ -4,7 +4,7 @@
 import asyncclick as click
 import logging
 import ok_logging_setup
-import ok_subprocess_defaults
+import ok_subprocess_runner
 import platform
 import re
 import textwrap
@@ -20,7 +20,7 @@ REPO_PATH = Path(__file__).parent.parent
 @click.option("--desk", is_flag=True)
 def main(base: bool, bot: bool, desk: bool) -> None:
     ok_logging_setup.install()
-    sub = ok_subprocess_defaults.SubprocessDefaults()
+    sub = ok_subprocess_runner.SubprocessRunner()
 
     if (base + bot + desk) > 1:
         raise click.ClickException("Set only one of --base, --bot, or --desk")

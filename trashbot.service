@@ -2,7 +2,7 @@
 Description=Trashbot driving
 
 [Service]
-WorkingDirectory=/home/pi/neotropolis
+WorkingDirectory=/home/pi/neo-trashbot
 ExecStart=/home/pi/.local/bin/mise exec -- run_bot
 Restart=always
 RestartSec=1
